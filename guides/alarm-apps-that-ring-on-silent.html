@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alarm Apps That Ring on Silent: What to Look For | Upbeam</title>
+<meta name="description" content="Will a third-party alarm app ring when your iPhone is on Silent? What changed with AlarmKit in iOS 26, what to check before you trust one, and a 2-minute test.">
+<link rel="canonical" href="https://getupbeam.com/guides/alarm-apps-that-ring-on-silent.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=20261121">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Do third-party alarm apps ring when my iPhone is on Silent?","acceptedAnswer":{"@type":"Answer","text":"They can since iOS 26. Apps built on Apple's AlarmKit ring even when Silent mode or a Focus is on. Older apps that rely on ordinary notifications may not, so check that the app uses AlarmKit and test it before you rely on it."}},
+{"@type":"Question","name":"Will an AlarmKit alarm still ring if I close the app or restart my iPhone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Apple's AlarmKit FAQ says that once an alarm is scheduled, it survives a restart, a force quit or the app crashing. It won't ring if you hide the app or lock it behind Face ID, Touch ID or a passcode."}},
+{"@type":"Question","name":"Can an alarm app ring louder than my iPhone's volume?","acceptedAnswer":{"@type":"Answer","text":"No. According to an Apple engineer, AlarmKit alarms play at the system ringer volume, and apps can't change it. Turn up the Ringtone and Alerts slider in Settings > Sounds & Haptics."}}
+]}</script>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a class="logo" href="../index.html"><i></i>Upbeam</a>
+  <a class="l" href="index.html">Guides</a>
+  <a class="l" href="../support.html">Support</a>
+</div></nav>
+
+<article class="article">
+<header>
+  <div class="crumbs"><a href="../index.html">Upbeam</a> › <a href="index.html">Guides</a> › iPhone help</div>
+  <h1>Alarm apps that ring on Silent: what to look for</h1>
+  <p class="sub">6 min read · Updated December 2026</p>
+</header>
+
+<div class="tldr"><strong>The short version</strong>
+<ul>
+  <li>The built-in Clock app has always rung on Silent. Since <strong>iOS 26</strong>, other alarm apps can too, if they're built on Apple's <strong>AlarmKit</strong>.</li>
+  <li>Look for three signs: the app needs iOS 26 or later, it asks to schedule alarms when you set your first one, and the alarm shows on the Lock Screen with Stop and Snooze.</li>
+  <li>Allow the alarm permission, don't hide or lock the app, and do the 2-minute test below before you trust it with a real morning.</li>
+</ul></div>
+
+<p>Your iPhone is on Silent every night, and you want an alarm app with more than the Clock app offers. The worry is obvious: will it actually make a sound? For years the honest answer was "not reliably." That changed in iOS 26, but not every alarm app has caught up. Here's how to tell the difference.</p>
+
+<h2>First: the Clock app already rings on Silent</h2>
+<p>If all you need is a loud, dependable alarm, you may not need another app. Apple says the Ring/Silent switch, Silent mode and Do Not Disturb don't affect the Clock app's alarm sound. The alarm volume is set separately, in Settings &gt; Sounds &amp; Haptics, with the Ringtone and Alerts slider.</p>
+<p>People usually look elsewhere for something the Clock app doesn't do: a task to solve before the alarm stops, a different look, or a better overview of their alarms. That's where it matters how the app is built.</p>
+
+<h2>Why older alarm apps went quiet</h2>
+<p>Before iOS 26, apps from the App Store had no way to create a real system alarm. Most fired an ordinary notification at the set time. That has a few weak spots:</p>
+<ul>
+  <li><strong>Focus could silence it.</strong> As MacRumors noted when iOS 26 was announced, third-party alerts could be muted by a Focus.</li>
+  <li><strong>It played once.</strong> A notification sounds and then stops, rather than ringing until you deal with it. Developers have described apps keeping themselves running in the background to work around this, which costs battery.</li>
+  <li><strong>It could simply fail.</strong> MacRumors also reported that third-party alarms could fail to go off after the iPhone restarted or the app updated.</li>
+  <li><strong>No proper alarm screen.</strong> There was no full alarm display on the Lock Screen like the Clock app's.</li>
+</ul>
+<p>That's why so many apps told you to "keep the app open" or "don't swipe it away" at night. If an alarm app still asks for that today, treat it as a warning sign.</p>
+
+<h2>What AlarmKit changed in iOS 26</h2>
+<p>AlarmKit is the system Apple added in iOS 26 so that other apps can schedule real alarms. Apple's developer documentation says an AlarmKit alarm overrides Focus and Silent mode when it needs to, and Apple's AlarmKit FAQ confirms these alarms break through every Focus.</p>
+<table class="stack">
+  <thead><tr><th>What you care about</th><th>Notification-based alarm apps</th><th>AlarmKit alarm apps (iOS 26+)</th></tr></thead>
+  <tbody>
+    <tr><td>Silent mode</td><td>May stay quiet</td><td>Rings</td></tr>
+    <tr><td>Focus and Do Not Disturb</td><td>Can be silenced</td><td>Rings through every Focus</td></tr>
+    <tr><td>Restart, force quit or crash</td><td>Could fail to go off</td><td>Alarm stays scheduled</td></tr>
+    <tr><td>Lock Screen</td><td>A notification banner</td><td>A full alarm with Stop and an optional second button, such as Snooze</td></tr>
+    <tr><td>Apple Watch</td><td>Varies by app</td><td>The alert is passed to a paired Watch</td></tr>
+  </tbody>
+</table>
+<p>AlarmKit apps can also show a countdown on the Lock Screen, in the Dynamic Island and in StandBy, and they can offer snooze. The app decides what the extra button does, so check what yours offers.</p>
+
+<h2>How to tell if an alarm app uses AlarmKit</h2>
+<ol>
+  <li><strong>It needs iOS 26 or later.</strong> In the App Store listing, scroll to the compatibility information. AlarmKit only exists on iOS 26 and newer, so an app that still supports older versions may fall back to notifications there. Many apps that use it say so in their description, too.</li>
+  <li><strong>It asks permission to schedule alarms.</strong> AlarmKit apps must ask before they can schedule alarms, usually when you set your first one. Apple's documentation is clear that without your permission, the app's alarms aren't scheduled and won't go off. So tap Allow.</li>
+  <li><strong>It looks like a real alarm.</strong> When it rings on a locked iPhone, you should see a full alarm with a Stop control, not just a banner in Notification Center.</li>
+  <li><strong>It doesn't ask you to keep it open.</strong> Once an alarm is scheduled with AlarmKit, the system rings it, not the app.</li>
+</ol>
+
+<h2>The 2-minute test (do this before a morning that matters)</h2>
+<p>Don't take any app's word for it, including ours. Test it once on your own phone:</p>
+<ol>
+  <li>Set an alarm in the app for two or three minutes from now.</li>
+  <li>Turn on Silent mode, and turn on the Focus you use at night, such as Sleep or Do Not Disturb.</li>
+  <li>Swipe the app away in the App Switcher, then lock the iPhone.</li>
+  <li>Wait. The alarm should ring out loud and appear on the Lock Screen.</li>
+  <li>If you wear an Apple Watch, check that the alert shows there too.</li>
+</ol>
+<p>If it stays silent, open the app's page in Settings &gt; Apps to check what you've allowed it to do, and look at the gotchas below.</p>
+
+<div class="note">Upbeam is built on AlarmKit, so its alarms ring through Silent mode and Focus and show on the Lock Screen, like the Clock app's. Every alarm also shows "rings in X h Y m", so before you sleep you can see at a glance that it's set for the right time.</div>
+
+<h2>Gotchas, even with a good app</h2>
+<ul>
+  <li><strong>Volume still matters.</strong> An Apple engineer has confirmed that AlarmKit alarms play at the system ringer volume, and apps have no way to change it. No app can ring louder than that setting. Drag up the Ringtone and Alerts slider in Settings &gt; Sounds &amp; Haptics. Our guide to <a href="iphone-alarm-volume-too-low.html">a too-quiet iPhone alarm</a> has the full list of fixes.</li>
+  <li><strong>Don't hide or lock the app.</strong> Apple's AlarmKit FAQ says alarms from an app that's hidden, or that needs Face ID, Touch ID or a passcode to open, will fail without warning.</li>
+  <li><strong>The buttons on your phone can stop it.</strong> According to Apple, pressing a physical button that the alarm responds to stops the ringing alarm. If you tend to silence alarms half asleep, put your phone across the room.</li>
+  <li><strong>Avoid identical times across apps.</strong> If alarms from two different apps go off at the same moment, Apple says which one plays isn't predictable. Space them a minute or two apart.</li>
+  <li><strong>Keep iOS updated.</strong> Apple changes how alarms behave between versions, such as the Slide to Stop control that arrived with the iOS 26.1 betas. Re-run the 2-minute test after a major update.</li>
+</ul>
+
+<div class="cta">
+  <h3>An alarm that rings when your phone is on Silent</h3>
+  <p class="sub">Upbeam is built on Apple's AlarmKit, so its alarms ring through Silent mode and Focus and show on the Lock Screen. Every alarm shows "rings in X h Y m", and the free math mission gets your brain going. Free to start, no ads, ever.</p>
+  <span class="btn" aria-disabled="true">Coming soon to the App Store</span>
+  <p class="wl-lead"><strong>Join the waitlist:</strong> Lifetime is $39.99 instead of $59.99 for the first 1,500 buyers. You'll get an email to download the app on launch day.</p>
+  <form class="waitlist" action="/api/waitlist" method="post">
+    <div class="row"><input type="email" name="email" required autocomplete="email" placeholder="you@example.com" aria-label="Email address"><button class="btn" type="submit">Join the waitlist</button></div>
+    <p class="small wl-fine">By joining, you agree to get emails from Upbeam about our apps. Unsubscribe anytime. <a href="../privacy.html">Privacy</a></p>
+    <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <input type="hidden" name="source" value="guide-alarm-apps-that-ring-on-silent">
+    <p class="wl-msg" role="status" aria-live="polite"></p>
+  </form>
+</div>
+
+<h2>Frequently asked questions</h2>
+<details><summary>Do third-party alarm apps ring when my iPhone is on Silent?</summary><p>They can since iOS 26. Apps built on Apple's AlarmKit ring even with Silent mode or a Focus on. Apps that still rely on ordinary notifications may not, so check for the signs above and run the 2-minute test.</p></details>
+<details><summary>Will the alarm ring if I close the app or restart my iPhone?</summary><p>For AlarmKit apps, yes. Apple says a scheduled alarm survives a restart, a force quit or the app crashing. It won't ring if you've hidden the app or locked it behind Face ID, Touch ID or a passcode.</p></details>
+<details><summary>Can an alarm app ring louder than my iPhone's volume?</summary><p>No. AlarmKit alarms play at the system ringer volume, and apps can't change it. Turn up Ringtone and Alerts in Settings &gt; Sounds &amp; Haptics, then test the alarm again.</p></details>
+
+<h2>Keep reading</h2>
+<ul class="related">
+  <li><a href="iphone-alarm-didnt-go-off.html">iPhone alarm didn't go off? 9 checks to make sure it rings →</a></li>
+  <li><a href="iphone-alarm-volume-too-low.html">iPhone alarm volume too low? How to make it louder →</a></li>
+</ul>
+
+<h2>Sources</h2>
+<ol class="sources">
+  <li>Apple Developer Documentation, "AlarmKit" and "Scheduling an alarm with AlarmKit" (iOS 26): developer.apple.com/documentation/alarmkit</li>
+  <li>Apple Developer Forums, "AlarmKit FAQ" by Apple DTS (August 2025): developer.apple.com/forums/thread/797158</li>
+  <li>Apple Developer Forums, "Is there any way to control alarm volume independently when using AlarmKit?" (Apple DTS answer): developer.apple.com/forums/thread/813519</li>
+  <li>Apple Developer Forums, "AlarmKit: volume buttons for snoozing" (Apple DTS answer, December 2025): developer.apple.com/forums/thread/810865</li>
+  <li>Apple Support, "How to set and change alarms on your iPhone" (updated November 2026): support.apple.com/118444</li>
+  <li>Apple Developer Forums, "Enhancing 3rd party alarm clock apps on iOS" (January 2024): developer.apple.com/forums/thread/743885</li>
+  <li>MacRumors, "iOS 26 makes third-party alarm and timer apps better" (June 2025)</li>
+  <li>MacRumors, "Apple fixes alarms in iOS 26.1" (October 2025)</li>
+</ol>
+</article>
+
+<footer><div class="wrap">
+  <a class="logo" href="../index.html"><i></i>Upbeam</a>
+  <a href="index.html">Guides</a><a href="../privacy.html">Privacy</a><a href="../support.html">Support</a>
+  <span>© 2026 Upbeam</span>
+</div></footer>
+<script>{for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}</script>
+<script src="../waitlist.js?v=20261121" defer></script>
+</body>
+</html>
