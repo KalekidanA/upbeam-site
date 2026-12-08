@@ -1,6 +1,6 @@
-# Upbeam website
+# Novadia website
 
-The marketing site and wake-up guides for Upbeam, the sunrise alarm clock for iPhone. Live at https://getupbeam.com.
+The marketing site and wake-up guides for Novadia, the sunrise alarm clock for iPhone. Live at https://getupbeam.com.
 
 Plain HTML and CSS, no build step. Cloudflare Pages deploys every push to `main` automatically.
 
@@ -39,7 +39,7 @@ A private page listing every waitlist email, newest first, with totals, search, 
 One-time setup in the Cloudflare dashboard:
 
 1. **Zero Trust** (left menu). The first time, pick a team name (e.g. `upbeam`) and the **Free** plan.
-2. **Access › Applications › Add an application › Self-hosted.** Name: `Upbeam admin`. Add two public hostnames: `getupbeam.com` with path `admin`, and `getupbeam.com` with path `api/admin`. Add the same two for `www.getupbeam.com`.
+2. **Access › Applications › Add an application › Self-hosted.** Name: `Novadia admin`. Add two public hostnames: `getupbeam.com` with path `admin`, and `getupbeam.com` with path `api/admin`. Add the same two for `www.getupbeam.com`.
 3. **Policy:** name `Only me`, action **Allow**, include **Emails** → your admin email. Login method: **One-time PIN**. Save.
 4. Copy two values: the application's **Application Audience (AUD) Tag** (on the application's overview), and your **team domain** (Zero Trust › Settings, e.g. `upbeam.cloudflareaccess.com`).
 5. **Workers & Pages › upbeam › Settings › Variables and secrets** (Production): add `ACCESS_TEAM_DOMAIN` = the team domain, `ACCESS_AUD` = the AUD tag, `ADMIN_EMAILS` = your admin email (comma-separate several). Then redeploy.
@@ -49,7 +49,7 @@ One-time setup in the Cloudflare dashboard:
 Rules for every email sent to the waitlist or any future list (Cyber Sales follows these too):
 
 - **Unsubscribe button in every email:** clearly visible in the footer, plus the one-click `List-Unsubscribe` and `List-Unsubscribe-Post` headers so Gmail and Apple Mail show their own Unsubscribe button.
-- **Two steps at most:** the button opens a preferences page that already knows who the person is (no login, no retyping the email). They untick any category (Upbeam launch and updates, news about other apps, guides) or press **Unsubscribe from everything**, and it's done.
+- **Two steps at most:** the button opens a preferences page that already knows who the person is (no login, no retyping the email). They untick any category (Novadia launch and updates, news about other apps, guides) or press **Unsubscribe from everything**, and it's done.
 - **Clear categories:** each email belongs to one category, the footer says why the person is getting it, and people only get categories they signed up for.
 - **Immediate:** an unsubscribe takes effect at once; no "allow 10 days", no "are you sure?" emails.
 - **Easy way back:** the preferences page lets people re-subscribe.

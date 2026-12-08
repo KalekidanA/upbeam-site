@@ -1,4 +1,4 @@
-// Upbeam waitlist: POST /api/waitlist
+// Novadia waitlist: POST /api/waitlist
 // Stores sign-ups in a Cloudflare D1 database bound to this Pages project as WAITLIST_DB.
 // No cookies, no IP addresses, no third parties. Only the fields below are stored.
 
