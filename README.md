@@ -1,12 +1,13 @@
-# Novadia website
+# Upbeam Tech website
 
-The marketing site and wake-up guides for Novadia, the sunrise alarm clock for iPhone. Live at https://getupbeam.com.
+The developer site for Upbeam Tech's iPhone apps, plus Novadia's page and wake-up guides. Live at https://getupbeam.com.
 
 Plain HTML and CSS, no build step. Cloudflare Pages deploys every push to `main` automatically.
 
 ## Layout
 
-- `index.html` — home page
+- `index.html` — Upbeam Tech home page (all apps)
+- `novadia.html` — Novadia's page (served at /novadia); each new app gets its own page and a card on the home page
 - `guides/` — one HTML file per guide, plus `guides/index.html` (the list)
 - `privacy.html`, `support.html`
 - `style.css` — shared styles
