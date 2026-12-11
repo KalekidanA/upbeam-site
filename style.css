@@ -184,5 +184,6 @@ footer .logo{font-size:18px;margin-right:auto}
 .steps{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .steps li{padding:24px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
 .steps .num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--coral);color:var(--coralink);font-weight:700;margin-bottom:14px}
-@media (max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.apps{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1000px){.steps,.steps.six{grid-template-columns:repeat(2,minmax(0,1fr))}.apps{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.steps,.steps.six{grid-template-columns:minmax(0,1fr)}}
